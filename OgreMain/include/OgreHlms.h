@@ -358,7 +358,7 @@ namespace Ogre
         @param codeCache [in/out]
             All variables must be filled except for ShaderCodeCache::shaders which is the output
         */
-        void compileShaderCode( ShaderCodeCache &codeCache );
+        void compileShaderCode( ShaderCodeCache &codeCache, Ogre::String name );
 
         const ShaderCodeCacheVec& getShaderCodeCache(void) const    { return mShaderCodeCache; }
 

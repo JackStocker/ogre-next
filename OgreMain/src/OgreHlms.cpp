@@ -2110,7 +2110,7 @@ namespace Ogre
         mShaderCodeCache.push_back( codeCache );
     }
     //-----------------------------------------------------------------------------------
-    void Hlms::compileShaderCode( ShaderCodeCache &codeCache )
+    void Hlms::compileShaderCode( ShaderCodeCache &codeCache, Ogre::String name )
     {
         OgreProfileExhaustive( "Hlms::compileShaderCode" );
 
@@ -2169,7 +2169,11 @@ namespace Ogre
                 std::ofstream debugDumpFile;
                 if( mDebugOutput )
                 {
-                    debugFilenameOutput = mOutputPath + "./" +
+                   /////////////////////////////////////////////////////////
+                   std::replace (name.begin (), name.end (), '/', '_' );
+                   std::replace ( name.begin (), name.end (), '\\', '_' );
+                    debugFilenameOutput = mOutputPath + "./" + name + + "_" +
+                    /////////////////////////////////////////////////////////
                                           StringConverter::toString( finalHash ) +
                                           ShaderFiles[i] + mShaderFileExt;
                     debugDumpFile.open( debugFilenameOutput.c_str(), std::ios::out | std::ios::binary );
@@ -2293,7 +2297,7 @@ namespace Ogre
             ShaderCodeCacheVec::iterator itCodeCache = std::find( mShaderCodeCache.begin(),
                                                                   mShaderCodeCache.end(), codeCache );
             if( itCodeCache == mShaderCodeCache.end() )
-                compileShaderCode( codeCache );
+                compileShaderCode( codeCache, queuedRenderable.renderable->getDatablock()->getName().getFriendlyText() );
             else
             {
                 for( size_t i=0; i<NumShaderTypes; ++i )
